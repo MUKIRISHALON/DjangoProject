@@ -1,0 +1,10 @@
+{% extends "library/base.html" %}
+
+{% block title %}Add Book{% endblock %}
+
+{% block content %}
+  <h1>Add a New Book</h1>
+  <p>This template can later include a form to add books.</p>
+  <a href="{% url 'library:book_list' %}">Back to list</a>
+{% endblock %}
+

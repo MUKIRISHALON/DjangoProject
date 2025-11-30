@@ -1,0 +1,18 @@
+{% extends "library/base.html" %}
+
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block content %}
+<h1>{{ book.title }}</h1>
+<h5 class="text-muted">{{ book.author }}</h5>
+<p><strong>Published:</strong> {{ book.published_date }}</p>
+<p>{{ book.description }}</p>
+
+{% if book.image %}
+    <img src="{{ book.image.url }}" alt="{{ book.title }}" class="img-fluid mb-3">
+{% endif %}
+
+<a class="btn btn-warning" href="{% url 'library:book-update' book.pk %}">Edit</a>
+<a class="btn btn-danger" href="{% url 'library:book-delete' book.pk %}">Delete</a>
+<a class="btn btn-secondary" href="{% url 'library:book-list' %}">Back</a>
+{% endblock %}
